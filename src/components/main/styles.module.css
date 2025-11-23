@@ -1,0 +1,219 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0b0710;
+  --green: #1ed760;
+  --white: #ededed;
+  --shadow: #4173a626;          
+  --blue: #1181f1;
+}
+
+/* ===== Base ===== */
+.hero {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Figma frame 1440×900 (pixel-perfect desktop) */
+.frame {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  margin: 0 auto;
+}
+
+/* ===== Spotify ikona (bez badge) ===== */
+.spotifyIcon {
+  position: absolute;
+  top: 55px;    /* Figma */
+  left: 35px;   /* Figma */
+  width: 139,56px;
+  height: 44,36px;
+  object-fit: contain;
+}
+
+/* ===== Title ===== */
+.title {
+  position: absolute;
+  top: 211px;   /* Figma */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 971px;
+  height: 76px;
+
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: var(--green);
+
+  white-space: nowrap;    
+  overflow: visible;
+  margin: 0;
+}
+
+/* ===== Copy (Sign in + with) ===== */
+.copy {
+  position: absolute;
+  top: 319px;  
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;     
+}
+
+.signinText,
+.withText {
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 100%;
+  color: var(--green);
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ===== Vienīgais ārējais rāmis (pill) ===== */
+.pill {
+  position: absolute;
+  top: 426px;              
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 446px;
+  height: 175px;
+  box-sizing: border-box;
+  padding: 0 35px;         
+
+  border: 3px solid var(--green);
+  border-radius: 65px;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-shadow: 0px 30px 35.3px 0px var(--shadow);
+}
+
+/* ===== Ikonas iekšā (bez individuāliem rāmjiem) ===== */
+.btn {
+  width: 97px;             
+  height: 98px;            
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  transition: 200ms ease-out; 
+}
+
+.btn img {
+  width: 56%;
+  height: 56%;
+  object-fit: contain;
+  transition: 200ms ease-out;
+}
+
+
+
+/* Hover: mainām tikai pašu ikonu uz zilu */
+.btn:hover img {
+  /* melns → #1181F1 */
+  filter: brightness(0) saturate(100%) invert(36%) sepia(96%)
+          saturate(2660%) hue-rotate(200deg) brightness(97%) contrast(96%);
+  transform: scale(1.1);
+}
+
+/* ===================== Responsive ===================== */
+
+/* Laptops 1024–1439: samazinām visu frame */
+@media (max-width: 1439px) and (min-width: 1024px) {
+  .frame {
+    transform: scale(0.8);
+    transform-origin: top center;
+  }
+}
+
+/* Tablets ≤1023: tipogrāfija un komponenti mazāki */
+@media (max-width: 1023px) {
+  .title {
+    font-size: 48px;
+    width: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .signinText,
+  .withText {
+    font-size: 24px;
+  }
+  .pill {
+    width: 380px;
+    height: 150px;
+    padding: 0 24px;
+  }
+  .btn {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* Mobile ≤767: pilnekrāna, centrēts kolonnā (bez absolute) */
+@media (max-width: 767px) {
+  .frame {
+    width: 100%;
+    height: auto;
+    padding: 56px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    transform: none;
+  }
+
+  .spotifyIcon {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .title {
+    position: static;
+    transform: none;
+    width: 100%;
+    text-align: center;
+    font-size: 36px;
+    white-space: normal; 
+  }
+
+  .copy {
+    position: static;
+    transform: none;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .pill {
+    position: static;
+    transform: none;
+    width: 330px;
+    height: 140px;
+    padding: 0 16px;
+  }
+
+  .btn {
+    width: 70px;
+    height: 70px;
+  }
+}
